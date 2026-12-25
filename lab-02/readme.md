@@ -35,7 +35,7 @@ docker build -t lfi-lab .
 Start the service on port `8080`:
 
 ```bash
-docker run -d -p 8080:80 --name lfi-challenge lfi-lab
+docker run -d -p 127.0.0.1:8080:80 --name lfi-challenge lfi-lab
 ```
 
 ---
