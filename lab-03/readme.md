@@ -1,14 +1,25 @@
-## Build the Image
-Hint: RCE
-Run this command in the same directory as your Dockerfile:
+# Command injection lab
+
+Hint: the page runs `ping` for you. Make it run a second command and read `/flag.txt`.
+
+## Build the image
+
+Run this in the `lab-03` folder:
 
 ```bash
-docker build -t lab03
+docker build -t rce-lab .
 ```
 
-2. Run the Container
-This maps port 80 inside the container to port 8080 on your machine (you can change 8080 to any open port):
+## Run the container
 
 ```bash
-docker run -d -p 8080:80 --name rce-container lab03
+docker run -d --rm -p 127.0.0.1:8081:80 --name rce-challenge rce-lab
+```
+
+Open http://localhost:8081.
+
+## Stop it
+
+```bash
+docker stop rce-challenge
 ```
