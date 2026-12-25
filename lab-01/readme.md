@@ -50,16 +50,10 @@ http://localhost:5000
 
 ### **3️⃣ Optional: Run on a Public Network**
 
-To expose it to your LAN (for friends/CTF participants):
-
-```bash
-python app.py --host 0.0.0.0 --port 5000
-```
-
-Or modify:
+The app only listens on your own machine. To let other people on a network you trust reach it, change the last line of `app.py`. Turn debug off first, because the Flask debugger lets visitors run code:
 
 ```python
-app.run(debug=True, host="0.0.0.0", port=5000)
+app.run(debug=False, host="0.0.0.0", port=5000)
 ```
 
 ---
