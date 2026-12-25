@@ -13,7 +13,7 @@ Repository: https://github.com/nomorebreach/BreachBox-Web
 
 - Each challenge lives in its **own directory**
 - Every lab includes:
-  - A dedicated `Dockerfile`
+  - A dedicated `Dockerfile` (except `lab-01`, which runs with Python and Flask)
   - A vulnerable web application
   - A `README.md` with setup instructions and objectives
 - No shared dependencies. No cross-contamination. One lab = one vulnerability.
@@ -32,14 +32,14 @@ cd BreachBox-Web
 Navigate to any lab directory:
 
 ```bash
-cd lfi-lab
+cd lab-02
 ```
 
 Build and run the container:
 
 ```bash
 docker build -t lfi-lab .
-docker run -d -p 8080:80 lfi-lab
+docker run -d --rm -p 127.0.0.1:8080:80 lfi-lab
 ```
 
 Access the challenge in your browser:
