@@ -1,5 +1,5 @@
-# Use standard PHP Apache image
-FROM php:7.4-apache
+# PHP 7.4 images can no longer download packages, and this lab installs ping
+FROM php:8.3-apache
 
 # Install ping (required for the app to work)
 RUN apt-get update && \
