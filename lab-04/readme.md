@@ -1,11 +1,25 @@
+# File upload lab
+
+Goal: get the server to run a file you uploaded, then read `/flag.txt`.
+
 ## Build the image
 
-```docker build -t upload-lab .
+Run this in the `lab-04` folder:
+
+```bash
+docker build -t upload-lab .
 ```
 
 ## Run the container
-```docker run -d -p 8082:80 --name upload-challenge upload-lab
+
+```bash
+docker run -d --rm -p 127.0.0.1:8082:80 --name upload-challenge upload-lab
 ```
 
-Verify Access http://localhost:8082.
+Open http://localhost:8082.
 
+## Stop it
+
+```bash
+docker stop upload-challenge
+```
