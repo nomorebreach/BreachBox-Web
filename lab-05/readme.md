@@ -1,14 +1,25 @@
-## Installation
+# SQL injection lab
 
-Build the image
+Goal: log in as admin without knowing the password.
 
-```docker build -t sqli-lab .```
+## Build the image
 
+Run this in the `lab-05` folder:
 
-Run the container
+```bash
+docker build -t sqli-lab .
+```
 
-```docker run -d -p 8083:80 --name sqli-challenge sqli-lab```
+## Run the container
 
+```bash
+docker run -d --rm -p 127.0.0.1:8083:80 --name sqli-challenge sqli-lab
+```
 
-Verify
-Access http://localhost:8083.
+Open http://localhost:8083.
+
+## Stop it
+
+```bash
+docker stop sqli-challenge
+```
